@@ -18,16 +18,21 @@ Personal portfolio site for job applications, hosted on GitHub Pages from `rafip
 - `rafipoor` (personal, since 2013) is the main account: portfolio and all personal projects.
 - `hossein-rafipoor` is a work account, kept as a dormant backup.
 - Personal projects are developed on the owner's personal laptop, not the work laptop.
-- Remote: `git@github.com:rafipoor/Portfolio.git` (SSH). This laptop needs its own SSH key added to `rafipoor`.
+- Remote: `git@github.com:rafipoor/Portfolio.git` (SSH). The personal laptop uses `~/.ssh/id_ed25519_github`
+  (added to `rafipoor`; `~/.ssh/config` routes github.com to it).
+- Independence from Oxford: `rafipoor` uses a personal primary email; **no Oxford email on this account**
+  (Copilot/Education benefits not needed). Commits use the noreply address
+  `4143679+rafipoor@users.noreply.github.com`, set per repo (`git config user.email`), since the global
+  git email on this laptop is the Oxford one.
 
 ## Status
 Done:
 - First version of the site built from the CV (intro, research, 18 projects grouped by area, experience,
   education, publications, teaching, awards, leadership).
-- Committed locally; **not yet pushed**.
+- SSH key set up on the personal laptop; pushed to `rafipoor/Portfolio` (Dec 2026).
 
 To do:
-1. Set up SSH key on this laptop for `rafipoor`, push, and turn on Pages (Settings → Pages → `main` / root).
+1. Owner to turn on Pages (Settings → Pages → Deploy from a branch → `main` / root), then check the live site.
 2. Owner to review: descriptions of the two first-author papers; DOI links (built from CV, not checked).
 3. Owner to supply: years/places for undated projects, programming languages and skills, Google Scholar link,
    FSL tool names and links (likely on git.fmrib.ox.ac.uk / FSL website), DIVE link, figures, thesis, reports.
@@ -35,5 +40,6 @@ To do:
    `CNN` (likely the B.Sc. LeNet-5 thesis), `MachineLearningClass` (teaching), `DimensionalityReduction`,
    `FoldingPatterns`, `RSA_LanguageProject`.
 5. Optional: GitHub profile README and bio for `rafipoor`; pin best 6 repos.
-6. Account migration (owner does in browser): move Oxford email and Education/Copilot benefits to `rafipoor`,
-   transfer own repos from `hossein-rafipoor`, park the old account.
+6. Account migration (owner does in browser): transfer own repos from `hossein-rafipoor` to `rafipoor`,
+   park the old account. Do not move the Oxford email.
+7. When starting any new personal repo on this laptop: set `user.email` to the noreply address first.
