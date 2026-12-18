@@ -1,0 +1,144 @@
+/* Portfolio — plain, readable, print-friendly. */
+
+:root {
+  --text: #1f2328;
+  --muted: #59636e;
+  --faint: #8c959f;
+  --rule: #e3e6ea;
+  --bg: #ffffff;
+  --panel: #f6f7f9;
+  --accent: #4b3a8c;
+  --accent-soft: #eeebf7;
+  --max: 860px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: auto; scroll-padding-top: 4rem; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+
+/* ---------- Top navigation ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid var(--rule);
+}
+.nav .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; min-height: 3.25rem; flex-wrap: wrap;
+}
+.nav .name { font-weight: 600; color: var(--text); }
+.nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; font-size: 0.92rem; }
+.nav ul a { color: var(--muted); }
+.nav ul a:hover { color: var(--accent); text-decoration: none; }
+
+/* ---------- Header ---------- */
+header.intro { padding: 3.5rem 0 2rem; }
+header.intro h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 0.3rem; font-weight: 650; }
+header.intro .role { font-size: 1.1rem; color: var(--muted); margin: 0 0 1.25rem; }
+header.intro p { max-width: 70ch; }
+.links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; padding: 0; list-style: none; }
+.links a {
+  display: inline-block; padding: 0.3rem 0.8rem; font-size: 0.9rem;
+  border: 1px solid var(--rule); border-radius: 6px; color: var(--text);
+}
+.links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+.interests { margin: 1.5rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.interests li { background: var(--accent-soft); color: var(--accent); font-size: 0.85rem; padding: 0.2rem 0.65rem; border-radius: 999px; }
+
+/* ---------- Sections ---------- */
+section { padding: 2.25rem 0; border-top: 1px solid var(--rule); }
+section > h2 {
+  font-size: 1.35rem; margin: 0 0 0.35rem; font-weight: 650;
+}
+section > .lead { color: var(--muted); margin: 0 0 1.5rem; max-width: 70ch; }
+h3 { font-size: 1.05rem; margin: 0; font-weight: 600; }
+h4.group {
+  font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--faint); font-weight: 600; margin: 2rem 0 0.75rem;
+}
+h4.group:first-of-type { margin-top: 0.5rem; }
+
+/* ---------- Featured research ---------- */
+.feature {
+  background: var(--panel); border-radius: 8px; padding: 1.1rem 1.25rem; margin-bottom: 1rem;
+}
+.feature .meta { font-size: 0.88rem; color: var(--muted); margin: 0.15rem 0 0.6rem; }
+.feature p { margin: 0.4rem 0; }
+.feature figure { margin: 0.8rem 0 0.2rem; }
+.feature figure img { max-width: 100%; border-radius: 4px; border: 1px solid var(--rule); }
+
+/* ---------- Project grid ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.9rem; }
+.card {
+  border: 1px solid var(--rule); border-radius: 8px; padding: 0.9rem 1rem;
+  display: flex; flex-direction: column;
+}
+.card h3 { font-size: 0.98rem; }
+.card .when { font-size: 0.8rem; color: var(--faint); margin: 0.1rem 0 0.4rem; }
+.card p { font-size: 0.92rem; margin: 0 0 0.6rem; color: var(--text); flex: 1; }
+
+.tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.tags li { font-size: 0.75rem; color: var(--muted); background: var(--panel); padding: 0.1rem 0.5rem; border-radius: 4px; }
+
+/* ---------- Timeline (experience, education, awards, teaching) ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline > li {
+  display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem;
+  padding: 0.7rem 0; border-bottom: 1px dashed var(--rule);
+}
+.timeline > li:last-child { border-bottom: 0; }
+.timeline .date { color: var(--muted); font-size: 0.9rem; padding-top: 0.1rem; font-variant-numeric: tabular-nums; }
+.timeline .org { color: var(--muted); font-size: 0.93rem; }
+.timeline p { margin: 0.3rem 0 0; font-size: 0.94rem; }
+.timeline ul.points { margin: 0.35rem 0 0; padding-left: 1.1rem; font-size: 0.94rem; }
+.timeline ul.points li { margin: 0.15rem 0; }
+.timeline.compact > li { padding: 0.45rem 0; }
+
+/* ---------- Publications ---------- */
+.pubs { list-style: none; margin: 0; padding: 0; }
+.pubs li { padding: 0.6rem 0; border-bottom: 1px dashed var(--rule); }
+.pubs li:last-child { border-bottom: 0; }
+.pubs .title { font-weight: 600; }
+.pubs .authors, .pubs .venue { font-size: 0.92rem; color: var(--muted); }
+.pubs .me { color: var(--text); font-weight: 600; }
+
+/* ---------- Two-column lists ---------- */
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 640px) {
+  header.intro { padding-top: 2.25rem; }
+  header.intro h1 { font-size: 1.8rem; }
+  .timeline > li { grid-template-columns: 1fr; gap: 0.1rem; }
+  .cols { grid-template-columns: 1fr; }
+  .nav ul { font-size: 0.85rem; gap: 0.2rem 0.8rem; padding-bottom: 0.5rem; }
+}
+
+/* ---------- Print ---------- */
+@media print {
+  .nav { display: none; }
+  body { font-size: 11pt; }
+  section { break-inside: auto; padding: 1rem 0; }
+  .card, .feature, .timeline > li, .pubs li { break-inside: avoid; }
+  a { color: var(--text); }
+  .feature { background: none; border: 1px solid var(--rule); }
+}
+
+/* Lists without a date column */
+.timeline.nodate > li { grid-template-columns: 1fr; }
