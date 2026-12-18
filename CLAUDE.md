@@ -1,7 +1,7 @@
 # Portfolio: context for Claude Code
 
-Personal portfolio site for job applications, hosted on GitHub Pages from `rafipoor/Portfolio`
-→ https://rafipoor.github.io/Portfolio/
+Personal portfolio site for job applications, hosted on GitHub Pages from `rafipoor/rafipoor.github.io`
+→ https://rafipoor.github.io/ (repo renamed from `Portfolio` in Dec 2026; local folder is still `Portfolio/`)
 
 ## Style rules (from the owner)
 - Professional and simple. No animations, effects or JavaScript frameworks.
@@ -18,7 +18,7 @@ Personal portfolio site for job applications, hosted on GitHub Pages from `rafip
 - `rafipoor` (personal, since 2013) is the main account: portfolio and all personal projects.
 - `hossein-rafipoor` is a work account, kept as a dormant backup.
 - Personal projects are developed on the owner's personal laptop, not the work laptop.
-- Remote: `git@github.com:rafipoor/Portfolio.git` (SSH). The personal laptop uses `~/.ssh/id_ed25519_github`
+- Remote: `git@github.com:rafipoor/rafipoor.github.io.git` (SSH). The personal laptop uses `~/.ssh/id_ed25519_github`
   (added to `rafipoor`; `~/.ssh/config` routes github.com to it).
 - Independence from Oxford: `rafipoor` uses a personal primary email; **no Oxford email on this account**
   (Copilot/Education benefits not needed). Commits use the noreply address
@@ -29,7 +29,7 @@ Personal portfolio site for job applications, hosted on GitHub Pages from `rafip
 Done:
 - First version of the site built from the CV (intro, research, 18 projects grouped by area, experience,
   education, publications, teaching, awards, leadership).
-- SSH key set up on the personal laptop; pushed to `rafipoor/Portfolio` (Dec 2026).
+- SSH key set up on the personal laptop; pushed to GitHub (Dec 2026); repo renamed to `rafipoor.github.io`.
 
 To do:
 1. Owner to turn on Pages (Settings → Pages → Deploy from a branch → `main` / root), then check the live site.

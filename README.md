@@ -22,4 +22,4 @@ Put the image in `images/`, then inside the project's `<article class="feature">
 ## Publish
 
 In the repository settings on GitHub, under Pages, choose "Deploy from a branch", branch `main`, folder `/ (root)`.
-A repository named `Portfolio` is served at `https://rafipoor.github.io/Portfolio/`; one named `rafipoor.github.io` at `https://rafipoor.github.io/`.
+The repository is named `rafipoor.github.io`, so the site is served at https://rafipoor.github.io/.
