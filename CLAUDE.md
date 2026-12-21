@@ -13,7 +13,7 @@ Personal portfolio site for job applications, hosted on GitHub Pages from `rafip
   leadership: **edit shared sections in both files**. FSL tool cards appear in both: on the timeline inside
   their period (BENCH under DPhil; PSF, WHIM, TBSS pipe, DIVE under postdoc), on the topic page in the
   "Software in FSL" part of the Neuroimaging topic. Keep the card text identical in both.
-- Timeline (newest first, owner agreed): each period holds Software in FSL → Research → Projects → Teaching → Awards.
+- Timeline (newest first, owner agreed): each period holds Software in FSL → Research → Projects → Teaching → Leadership & outreach → Awards.
   Every project has an owner-confirmed period (Dec 2026).
 - Topic page categories (owner's choice): Neuroimaging (FSL tools first, then other imaging work),
   Machine learning, Computational neuroscience, Hardware engineering. A project may appear in several.
