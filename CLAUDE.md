@@ -6,7 +6,19 @@ Personal portfolio site for job applications, hosted on GitHub Pages from `rafip
 ## Style rules (from the owner)
 - Professional and simple. No animations, effects or JavaScript frameworks.
 - Informative and easy to scan; show the full range of work **since undergrad**, not only recent work.
-- Plain HTML + CSS only (`index.html`, `style.css`), no build step. Must work on phones and print cleanly.
+- Plain HTML + CSS only (`index.html`, `topics.html`, `style.css`), no build step. Must work on phones and print cleanly.
+- The owner prefers the version-0 visual style (cards, full descriptions), not a stripped-down list.
+- Two views with a "View by: Timeline | Topic" switch: `index.html` (Journey, chronological, newest first)
+  and `topics.html` (work grouped by area). They share the intro, publications, teaching, awards and
+  leadership: **edit shared sections in both files**. FSL tool cards appear in both: on the timeline inside
+  their period (BENCH under DPhil; PSF, WHIM, TBSS pipe, DIVE under postdoc), on the topic page in the
+  "Software in FSL" part of the Neuroimaging topic. Keep the card text identical in both.
+- Timeline (newest first, owner agreed): each period holds Software in FSL → Research → Projects → Teaching → Awards.
+  Every project has an owner-confirmed period (Dec 2026).
+- Topic page categories (owner's choice): Neuroimaging (FSL tools first, then other imaging work),
+  Machine learning, Computational neuroscience, Hardware engineering. A project may appear in several.
+- FSL tools are the flagship: BENCH, WHIM, TBSS pipe (author), DIVE (contributor), PSF (author, not merged).
+  Tool years come from GitLab commit history (git.fmrib.ox.ac.uk/hossein).
 
 ## Content rules
 - All content comes from the owner's CV or from material the owner provides.

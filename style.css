@@ -93,6 +93,56 @@ h4.group:first-of-type { margin-top: 0.5rem; }
 .tags { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
 .tags li { font-size: 0.75rem; color: var(--muted); background: var(--panel); padding: 0.1rem 0.5rem; border-radius: 4px; }
 
+
+/* ---------- FSL tool cards ---------- */
+.card.tool { border-left: 3px solid var(--accent); }
+.card.tool h3 { font-size: 1.08rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem; }
+.card .when { flex: none; }
+.card.tool p { flex: none; }
+.card.tool .tags { margin-top: auto; padding-top: 0.4rem; }
+.card.tool .tool-links { margin: 0.6rem 0 0; font-size: 0.88rem; }
+.role-tag { font-size: 0.72rem; font-weight: 500; color: var(--accent); background: var(--accent-soft); padding: 0.05rem 0.45rem; border-radius: 4px; }
+.todo { color: #b35900; font-style: italic; font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+/* ---------- View toggle (Timeline / Topic) ---------- */
+.view-toggle { display: inline-flex; align-items: center; gap: 0; margin-top: 1.5rem; font-size: 0.9rem;
+  border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.view-toggle span { padding: 0.35rem 0.8rem; color: var(--faint); border-right: 1px solid var(--rule); }
+.view-toggle a { padding: 0.35rem 0.95rem; color: var(--muted); }
+.view-toggle a + a { border-left: 1px solid var(--rule); }
+.view-toggle a:hover { text-decoration: none; color: var(--accent); }
+.view-toggle a[aria-current="page"] { background: var(--accent); color: #fff; font-weight: 600; }
+
+/* ---------- Topics page ---------- */
+h3.topic { font-size: 1.12rem; margin: 2rem 0 0.75rem; padding-bottom: 0.3rem; border-bottom: 2px solid var(--accent-soft); }
+#topics > .lead + h3.topic { margin-top: 0.5rem; }
+.topic-tools { font-weight: 600; margin: 0 0 0.8rem; font-size: 0.95rem; }
+#topics .feature h4 { font-size: 1rem; margin: 0; font-weight: 600; }
+
+/* ---------- Journey (chronological timeline) ---------- */
+.journey { list-style: none; margin: 0; padding: 0; }
+.journey > li.period {
+  display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem;
+  padding: 1.25rem 0; border-bottom: 1px solid var(--rule);
+}
+.journey > li.period:first-child { padding-top: 0.25rem; }
+.journey > li.period:last-child { border-bottom: 0; }
+.journey .date { color: var(--accent); font-weight: 600; font-size: 0.95rem; font-variant-numeric: tabular-nums; padding-top: 0.15rem; }
+.journey h3 { font-size: 1.12rem; }
+.journey .org { color: var(--muted); font-size: 0.93rem; margin-bottom: 0.5rem; }
+.journey p { margin: 0.35rem 0; font-size: 0.95rem; }
+.journey ul.points { margin: 0.35rem 0; padding-left: 1.1rem; font-size: 0.95rem; }
+.journey .built, #topics .built { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 600; margin: 0.9rem 0 0; }
+.journey .feature { margin: 0.8rem 0; }
+.journey .feature h4, .card h4 { font-size: 1rem; margin: 0; font-weight: 600; }
+.card h4 { font-size: 0.98rem; }
+.journey .grid, #topics .grid { margin: 0.8rem 0; }
+.milestones { list-style: none; margin: 0.6rem 0 0; padding: 0; font-size: 0.9rem; color: var(--muted); }
+.milestones li { padding: 0.15rem 0 0.15rem 1.1rem; position: relative; }
+.milestones li::before { content: "•"; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; top: 0.2rem; }
+.milestones.awards li::before { content: "★"; }
+.milestones .yr { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; margin-right: 0.35rem; }
+
 /* ---------- Timeline (experience, education, awards, teaching) ---------- */
 .timeline { list-style: none; margin: 0; padding: 0; }
 .timeline > li {
@@ -125,17 +175,18 @@ footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--m
 @media (max-width: 640px) {
   header.intro { padding-top: 2.25rem; }
   header.intro h1 { font-size: 1.8rem; }
-  .timeline > li { grid-template-columns: 1fr; gap: 0.1rem; }
+  .timeline > li, .journey > li.period { grid-template-columns: 1fr; gap: 0.1rem; }
   .cols { grid-template-columns: 1fr; }
   .nav ul { font-size: 0.85rem; gap: 0.2rem 0.8rem; padding-bottom: 0.5rem; }
 }
 
 /* ---------- Print ---------- */
 @media print {
-  .nav { display: none; }
+  .nav, .view-toggle { display: none; }
   body { font-size: 11pt; }
   section { break-inside: auto; padding: 1rem 0; }
   .card, .feature, .timeline > li, .pubs li { break-inside: avoid; }
+  .todo { display: none; }
   a { color: var(--text); }
   .feature { background: none; border: 1px solid var(--rule); }
 }
