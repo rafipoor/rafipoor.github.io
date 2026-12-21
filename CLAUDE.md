@@ -41,10 +41,10 @@ Personal portfolio site for job applications, hosted on GitHub Pages from `rafip
 Done:
 - First version of the site built from the CV (intro, research, 18 projects grouped by area, experience,
   education, publications, teaching, awards, leadership).
-- SSH key set up on the personal laptop; pushed to GitHub (Dec 2026); repo renamed to `rafipoor.github.io`.
+- SSH key set up on the personal laptop; pushed to GitHub (Dec 2026); repo renamed to `rafipoor.github.io`; Pages live.
+- Version 1 live (21 Dec 2026): timeline + topic views, FSL tools, 2026 awards, all projects dated by period.
 
 To do:
-1. Owner to turn on Pages (Settings → Pages → Deploy from a branch → `main` / root), then check the live site.
 2. Owner to review: descriptions of the two first-author papers; DOI links (built from CV, not checked).
 3. Owner to supply: years/places for undated projects, programming languages and skills, Google Scholar link,
    FSL tool names and links (likely on git.fmrib.ox.ac.uk / FSL website), DIVE link, figures, thesis, reports.
