@@ -6,9 +6,9 @@ Personal portfolio site for job applications, hosted on GitHub Pages from `rafip
 ## Style rules (from the owner)
 - Professional and simple. No animations, effects or JavaScript frameworks.
 - Informative and easy to scan; show the full range of work **since undergrad**, not only recent work.
-- Plain HTML + CSS only (`index.html`, `topics.html`, `style.css`), no build step. Must work on phones and print cleanly.
+- Plain HTML + CSS only (`index.html`, `topics.html`, `map.html`, `style.css`), no build step. Must work on phones and print cleanly.
 - The owner prefers the version-0 visual style (cards, full descriptions), not a stripped-down list.
-- Two views with a "View by: Timeline | Topic" switch: `index.html` (Journey, chronological, newest first)
+- Three views with a "View by: Timeline | Topic | Map" switch (map.html is the third): `index.html` (Journey, chronological, newest first)
   and `topics.html` (work grouped by area). They share the intro, publications, teaching, awards and
   leadership: **edit shared sections in both files**. FSL tool cards appear in both: on the timeline inside
   their period (BENCH under DPhil; PSF, WHIM, TBSS pipe, DIVE under postdoc), on the topic page in the
@@ -17,6 +17,14 @@ Personal portfolio site for job applications, hosted on GitHub Pages from `rafip
   Every project has an owner-confirmed period (Dec 2026).
 - Topic page categories (owner's choice): Neuroimaging (FSL tools first, then other imaging work),
   Machine learning, Computational neuroscience, Hardware engineering. A project may appear in several.
+- Map page (`map.html`): a "map of my work" (static inline SVG, no JS); dots link to cards on topics.html: x = implementation, y = theory,
+  one Gaussian-cluster ellipse per category (mean + covariance of its dots, owner wanted "Bayesian clustering" ovals,
+  not traced boundaries); overlap projects sit where ellipses overlap. The script reports dots outside their own ellipse and places labels automatically to avoid collisions. Positions are the owner's judgement.
+  Edit positions in `tools/work_map.py` and run `python3 tools/work_map.py`; it rewrites the block between
+  the WORK-MAP markers in map.html. Category colours were checked for colour-blind separation
+  (all pairs): neuroimaging #5a47a8 (methods development = solid outline, applications = dashed; the map splits
+  neuroimaging in two, the topic page does not), ML #257de0, comp. neuro #00b894, hardware #f47230; region names are also
+  written on the map and each outline has its own dash style, so colour is never the only cue.
 - FSL tools are the flagship: BENCH, WHIM, TBSS pipe (author), DIVE (contributor), PSF (author, not merged).
   Tool years come from GitLab commit history (git.fmrib.ox.ac.uk/hossein).
 

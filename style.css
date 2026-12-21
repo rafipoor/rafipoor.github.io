@@ -119,6 +119,33 @@ h3.topic { font-size: 1.12rem; margin: 2rem 0 0.75rem; padding-bottom: 0.3rem; b
 .topic-tools { font-weight: 600; margin: 0 0 0.8rem; font-size: 0.95rem; }
 #topics .feature h4 { font-size: 1rem; margin: 0; font-weight: 600; }
 
+/* ---------- Work map (topics page) ---------- */
+.work-map { margin: 1rem 0 2rem; }
+@media (min-width: 900px) {
+  .work-map { width: min(1180px, calc(100vw - 3rem)); position: relative; left: 50%; transform: translateX(-50%); }
+  .work-map figcaption { max-width: var(--max); margin-left: auto; margin-right: auto; padding: 0 1.25rem; }
+}
+.work-map-scroll { overflow-x: auto; }
+.work-map svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: inherit; }
+.work-map .legend-title { font-size: 15px; font-weight: 600; fill: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.work-map .legend-label { font-size: 18px; fill: var(--text); }
+.work-map .axis { stroke: var(--rule); stroke-width: 1; }
+.work-map .axis-label { font-size: 17px; fill: var(--muted); }
+.work-map .region-label { font-size: 15px; font-weight: 600; fill: var(--text); }
+.work-map .dot text { font-size: 14px; fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.work-map .region-label { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.work-map .dot .mark { fill: var(--text); stroke: var(--bg); stroke-width: 2; }
+.work-map .dot.tool text { font-weight: 700; fill: var(--text); font-size: 15px; }
+.work-map .dot .hit { fill: transparent; }
+.work-map .dot:hover text, .work-map .dot:focus text { fill: var(--accent); text-decoration: underline; }
+.work-map .dot:hover .mark { stroke: var(--accent); stroke-width: 3; }
+.work-map figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
+.work-map .region-link:hover ellipse, .work-map .region-link:focus ellipse { fill-opacity: 0.2; stroke-width: 3; }
+.work-map .legend-link:hover .legend-label, .work-map .legend-link:focus .legend-label { fill: var(--accent); text-decoration: underline; }
+.work-map .legend-link:hover ellipse { fill-opacity: 0.3; }
+:target { scroll-margin-top: 4rem; }
+.card:target { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 /* ---------- Journey (chronological timeline) ---------- */
 .journey { list-style: none; margin: 0; padding: 0; }
 .journey > li.period {
