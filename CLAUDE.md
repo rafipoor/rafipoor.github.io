@@ -80,3 +80,9 @@ and appear on the project's card on both index.html and topics.html.
 - A tall figure can show a cropped thumbnail on the card and link to the full image (`X-full.png`), as TBSS pipe does.
 - Done: all five FSL tools, BENCH, WHIM, CSF correction, TBSS pipe, DIVE (22 Dec 2026).
 - Later: TBSS pipe figure is the fsl-pipe example from the owner's own poster; owner lost the test files and plans to make new TBSS result figures, then replace it.
+
+## Search engines (22 Dec 2026)
+- Google Search Console: verified with the file `google4783424c9c73b861.html` at the root (do not delete it).
+- `sitemap.xml` (update `lastmod` and add any new page), `robots.txt`, canonical links on index/topics,
+  schema.org Person data (JSON-LD) in index.html's head; `map.html` is noindex (it only forwards).
+- Owner to do: add the site link to LinkedIn, GitHub, GitLab, Scholar/ORCID, the NDCN profile page, email signature.
