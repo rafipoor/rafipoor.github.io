@@ -259,8 +259,8 @@ def build():
     x0, y0 = px(0, 0); x1, y1 = px(100, 100)
     o(f'<line class="axis" x1="{x0}" y1="{y0}" x2="{x1}" y2="{y0}"/>')
     o(f'<line class="axis" x1="{x0}" y1="{y0}" x2="{x0}" y2="{y1}"/>')
-    o(f'<text class="axis-label" x="{x1}" y="{y0 + 34}" text-anchor="end">Implementation →</text>')
-    o(f'<text class="axis-label" x="{x0 - 40}" y="{y1}" text-anchor="end" transform="rotate(-90 {x0 - 40} {y1})">Theory →</text>')
+    o(f'<text class="axis-label" x="{x1}" y="{y0 + 40}" text-anchor="end">Implementation <tspan class="axis-note">(software, hardware, pipelines)</tspan> →</text>')
+    o(f'<text class="axis-label" x="{x0 - 30}" y="{y1}" text-anchor="end" transform="rotate(-90 {x0 - 30} {y1})">Theory <tspan class="axis-note">(models, maths, new methods)</tspan> →</text>')
     # regions
     polys = {}
     for cid, (name, col, dash) in CATS.items():

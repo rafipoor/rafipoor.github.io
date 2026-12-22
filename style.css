@@ -130,7 +130,9 @@ h3.topic { font-size: 1.12rem; margin: 2rem 0 0.75rem; padding-bottom: 0.3rem; b
 .work-map .legend-title { font-size: 15px; font-weight: 600; fill: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .work-map .legend-label { font-size: 18px; fill: var(--text); }
 .work-map .axis { stroke: var(--rule); stroke-width: 1; }
-.work-map .axis-label { font-size: 17px; fill: var(--muted); }
+.work-map .axis-label { font-size: 22px; font-weight: 600; fill: var(--text); }
+.work-map .axis-note { font-size: 17px; font-weight: 400; fill: var(--muted); }
+.work-map .axis { stroke: var(--faint); }
 .work-map .region-label { font-size: 15px; font-weight: 600; fill: var(--text); }
 .work-map .dot text { font-size: 14px; fill: var(--muted); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
 .work-map .region-label { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }

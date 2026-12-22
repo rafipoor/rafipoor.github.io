@@ -63,3 +63,8 @@ To do:
 6. Account migration (owner does in browser): transfer own repos from `hossein-rafipoor` to `rafipoor`,
    park the old account. Do not move the Oxford email.
 7. When starting any new personal repo on this laptop: set `user.email` to the noreply address first.
+
+## Next phase (from 22 Dec 2026)
+Make each project rich: the owner goes through projects one by one and supplies figures and content
+(what the problem was, what they did, what came out, links to code/paper/thesis). Figures go in `images/`
+and appear on the project's card on both index.html and topics.html.
