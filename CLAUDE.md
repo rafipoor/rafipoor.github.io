@@ -6,9 +6,9 @@ Personal portfolio site for job applications, hosted on GitHub Pages from `rafip
 ## Style rules (from the owner)
 - Professional and simple. No animations, effects or JavaScript frameworks.
 - Informative and easy to scan; show the full range of work **since undergrad**, not only recent work.
-- Plain HTML + CSS only (`index.html`, `topics.html`, `map.html`, `style.css`), no build step. Must work on phones and print cleanly.
+- Plain HTML + CSS only (`index.html`, `topics.html`, `style.css`), no build step. Must work on phones and print cleanly.
 - The owner prefers the version-0 visual style (cards, full descriptions), not a stripped-down list.
-- Three views with a "View by: Timeline | Topic | Map" switch (map.html is the third): `index.html` (Journey, chronological, newest first)
+- Two views with a "View by: Timeline | Topic" switch: `index.html` (Journey, chronological, newest first)
   and `topics.html` (work grouped by area). They share the intro, publications, teaching, awards and
   leadership: **edit shared sections in both files**. FSL tool cards appear in both: on the timeline inside
   their period (BENCH under DPhil; PSF, WHIM, TBSS pipe, DIVE under postdoc), on the topic page in the
@@ -17,15 +17,16 @@ Personal portfolio site for job applications, hosted on GitHub Pages from `rafip
   Every project has an owner-confirmed period (Dec 2026).
 - Topic page categories (owner's choice): Neuroimaging (FSL tools first, then other imaging work),
   Machine learning, Computational neuroscience, Hardware engineering. A project may appear in several.
-- Map page (`map.html`): a "map of my work" (static inline SVG, no JS); dots link to cards on topics.html: x = implementation, y = theory,
+- Map (top of `topics.html`, id `map`; moved there 22 Dec 2026 because a tab for one figure made no sense, and `map.html` now just
+  forwards to `topics.html#map`): a "map of my work" (static inline SVG, no JS); dots link to the cards below it: x = implementation, y = theory,
   one Gaussian-cluster ellipse per category (mean + covariance of its dots, owner wanted "Bayesian clustering" ovals,
   not traced boundaries); overlap projects sit where ellipses overlap. The script reports dots outside their own ellipse and places labels automatically to avoid collisions. Positions are the owner's judgement.
   Edit positions in `tools/work_map.py` and run `python3 tools/work_map.py`; it rewrites the block between
-  the WORK-MAP markers in map.html. Category colours were checked for colour-blind separation
+  the WORK-MAP markers in topics.html. FSL tools use their full names as labels; `|` forces a line break. Category colours were checked for colour-blind separation
   (all pairs): neuroimaging #5a47a8 (methods development = solid outline, applications = dashed; the map splits
   neuroimaging in two, the topic page does not), ML #257de0, comp. neuro #00b894, hardware #f47230; region names are also
   written on the map and each outline has its own dash style, so colour is never the only cue.
-- FSL tools are the flagship: BENCH, WHIM, TBSS pipe (author), DIVE (contributor), PSF (author, not merged).
+- FSL tools are the flagship: BENCH, WHIM, TBSS pipe (author), DIVE (contributor), CSF Partial Volume Correction (formerly PSF; author, not merged).
   Tool years come from GitLab commit history (git.fmrib.ox.ac.uk/hossein).
 
 ## Content rules
@@ -68,3 +69,14 @@ To do:
 Make each project rich: the owner goes through projects one by one and supplies figures and content
 (what the problem was, what they did, what came out, links to code/paper/thesis). Figures go in `images/`
 and appear on the project's card on both index.html and topics.html.
+- Source material (slides, raw images) lives in `../Resources/`, outside the repo, so it is never published.
+  Crop slide images to the figure (drop slide titles/whitespace), save as `images/<card-id>.png`.
+- Card figure markup: `<figure><a href="images/X.png"><img src="images/X.png" alt="…" width height loading="lazy"></a></figure>`
+  right after the card's `.when` line; the alt text comes from the owner.
+- Use PNG for diagrams, JPEG (quality ~86) for brain images/photos.
+- Tool card titles spell the name out for non-specialists: `<span class="tool-name">Full name</span> <span class="tool-abbr">(ABBR)</span>` (owner, Dec 2026).
+- Figure captions credit data sources, e.g. "Data: Human Connectome Project".
+- PSF was renamed "CSF Partial Volume Correction" (owner, Dec 2026; id stays `psf`).
+- A tall figure can show a cropped thumbnail on the card and link to the full image (`X-full.png`), as TBSS pipe does.
+- Done: all five FSL tools, BENCH, WHIM, CSF correction, TBSS pipe, DIVE (22 Dec 2026).
+- Later: TBSS pipe figure is the fsl-pipe example from the owner's own poster; owner lost the test files and plans to make new TBSS result figures, then replace it.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the "map of my work" SVG for map.html.
+"""Generate the "map of my work" SVG for topics.html (shown above the topic cards).
 
 Each project has a position on two axes, both 0-100:
   x = implementation (how much of it is building working systems / software / hardware)
@@ -9,7 +9,7 @@ categories sits where the outlines overlap.
 
 To move a project: edit its (x, y) below, run `python3 tools/work_map.py`, reload the page.
 The script rewrites the block between <!-- WORK-MAP START --> and <!-- WORK-MAP END -->
-in map.html. The site itself still needs no build step: the SVG is plain, static HTML.
+in topics.html. A "|" in a short label forces a line break. The site itself still needs no build step: the SVG is plain, static HTML.
 """
 import math, pathlib, html
 
@@ -24,17 +24,17 @@ CATS = {
     "hw":    ("Hardware engineering",       "#f47230", "12 4 2 4"),
 }
 
-# Where each category links to on topics.html
+# Where each category links to (section ids on topics.html)
 LINK = {"nmeth": "neuroimaging", "napp": "neuro-apps", "ml": "ml", "comp": "compneuro", "hw": "hardware"}
 
 # Projects: short label, full title, link target (card id on topics.html), x, y, categories, is_fsl_tool
 P = [
     # FSL tools
-    ("BENCH",        "BENCH: Bayesian EstimatioN of CHange (FSL)",            "bench", 70, 90, ["nmeth"], True),
-    ("WHIM",         "WHIM: White matter HIerarchical Modelling (FSL)",       "whim",  80, 78, ["nmeth"], True),
-    ("PSF",          "PSF: CSF partial volume correction (FSL, in development)", "psf", 72, 68, ["nmeth"], True),
-    ("DIVE",         "DIVE: Diffusion models Interactive ViEwer (FSL)",       "dive",  86, 60, ["nmeth"], True),
-    ("TBSS pipe",    "TBSS pipe: Python TBSS pipeline (FSL)",                 "tbss",  92, 46, ["nmeth"], True),
+    ("Bayesian Estimation|of Change (BENCH)", "Bayesian Estimation of Change (BENCH, FSL)", "bench", 70, 90, ["nmeth"], True),
+    ("White matter Hierarchical|Model (WHIM)", "White matter Hierarchical Model (WHIM, FSL)", "whim",  80, 78, ["nmeth"], True),
+    ("CSF Partial Volume|Correction", "CSF Partial Volume Correction (FSL, in development)", "psf", 72, 68, ["nmeth"], True),
+    ("Diffusion models Interactive|Viewer (DIVE)", "Diffusion models Interactive Viewer (DIVE, FSL)",       "dive",  86, 60, ["nmeth"], True),
+    ("Tract-Based Spatial Statistics|pipeline (TBSS pipe)", "Tract-Based Spatial Statistics pipeline (TBSS pipe, FSL)",                 "tbss",  92, 46, ["nmeth"], True),
     # other neuroimaging
     ("Predicting task fMRI", "Predicting task fMRI from resting state",       "p-taskfmri",   42, 46, ["napp", "ml"], False),
     ("Brain lateralisation", "Language and social processing in the brain", "p-lateral",  20, 60, ["napp", "comp"], False),
@@ -205,10 +205,13 @@ def ellipse(cat):
 
 
 CH = 7.6      # approx. width of one character at 14px (px)
+CH_TOOL = 8.6                         # bold tool labels are wider
 LH = 17       # line height (px)
 
 
 def _lines(text):
+    if "|" in text:
+        return text.split("|")
     if len(text) <= WRAP or " " not in text:
         return [text]
     spaces = [i for i, ch in enumerate(text) if ch == " "]
@@ -221,8 +224,8 @@ def place_labels():
     and keep the candidate that overlaps the fewest already-placed labels and dots."""
     dots = [px(x, y) for _, _, _, x, y, _, _ in P]
     placed, result = [], {}
-    def box(X, Y, lines, where):
-        w = max(len(l) for l in lines) * CH; h = len(lines) * LH
+    def box(X, Y, lines, where, tool=False):
+        w = max(len(l) for l in lines) * (CH_TOOL if tool else CH); h = len(lines) * LH
         if where == "right":  return (X + 10, Y - 12, X + 10 + w, Y - 12 + h), (X + 10, Y + 4, "start")
         if where == "left":   return (X - 10 - w, Y - 12, X - 10, Y - 12 + h), (X - 10, Y + 4, "end")
         if where == "above":  return (X - w / 2, Y - 12 - h, X + w / 2, Y - 12), (X, Y - 12 - h + 14, "middle")
@@ -230,12 +233,13 @@ def place_labels():
     def overlap(a, b):
         return max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
     x_max = W - R + 20
-    for short, _, target, x, y, _, _ in P:
+    for short, _, target, x, y, _, tool in P:
         X, Y = px(x, y)
         best = None
-        for lines in ([short], _lines(short)) if len(_lines(short)) > 1 else ([short],):
+        options = ((_lines(short),) if "|" in short else ([short], _lines(short)) if len(_lines(short)) > 1 else ([short],))
+        for lines in options:
             for where in ("right", "left", "above", "below"):
-                b, anchor = box(X, Y, lines, where)
+                b, anchor = box(X, Y, lines, where, tool)
                 cost = sum(overlap(b, q) for q in placed)
                 cost += sum(400 for (dx_, dy_) in dots if (dx_, dy_) != (X, Y) and b[0] - 6 < dx_ < b[2] + 6 and b[1] - 6 < dy_ < b[3] + 6)
                 cost += 5000 if (b[0] < L - 60 or b[2] > x_max or b[1] < 0 or b[3] > H - 10) else 0
@@ -267,7 +271,7 @@ def build():
         cx, cy, rx, ry, ang = ellipse(cid)
         polys[cid] = (cx, cy, rx, ry, ang)
         da = f' stroke-dasharray="{dash}"' if dash else ""
-        o(f'<a class="region-link" href="topics.html#{LINK[cid]}"><title>{html.escape(name)}: see all projects</title>'
+        o(f'<a class="region-link" href="#{LINK[cid]}"><title>{html.escape(name)}: see all projects</title>'
           f'<ellipse class="region" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" transform="rotate({ang} {cx} {cy})" '
           f'fill="{col}" fill-opacity="0.08" stroke="{col}" stroke-width="2"{da}/></a>')
     # legend, to the right of the plot
@@ -277,7 +281,7 @@ def build():
     ly = T + 48
     for cid, (name, col, dash) in CATS.items():
         da = f' stroke-dasharray="{dash}"' if dash else ""
-        o(f'<a class="legend-link" href="topics.html#{LINK[cid]}"><title>{html.escape(name)}: see all projects</title>')
+        o(f'<a class="legend-link" href="#{LINK[cid]}"><title>{html.escape(name)}: see all projects</title>')
         o(f'<ellipse cx="{LX + 16}" cy="{ly - 5}" rx="16" ry="9" fill="{col}" fill-opacity="0.12" stroke="{col}" stroke-width="2"{da}/>')
         if ": " in name or len(name) > 20:
             first, second = name.split(": ", 1) if ": " in name else name.rsplit(" ", 1)
@@ -295,7 +299,7 @@ def build():
         (tx, ty, anchor), lines = labels[target]
         cls = "dot tool" if tool else "dot"
         areas = " & ".join(CATS[c][0] for c in cats)
-        o(f'<a href="topics.html#{target}" class="{cls}"><title>{html.escape(full)} ({areas})</title>'
+        o(f'<a href="#{target}" class="{cls}"><title>{html.escape(full)} ({areas})</title>'
           f'<circle class="hit" cx="{X}" cy="{Y}" r="14"/>'
           f'<circle class="mark" cx="{X}" cy="{Y}" r="5"/>'
           f'<text x="{tx}" y="{ty}" text-anchor="{anchor}">{html.escape(lines[0])}'
@@ -321,9 +325,9 @@ def build():
 
 
 if __name__ == "__main__":
-    page = ROOT / "map.html"
+    page = ROOT / "topics.html"
     s = page.read_text()
     a, b = "<!-- WORK-MAP START -->", "<!-- WORK-MAP END -->"
     i, j = s.index(a) + len(a), s.index(b)
     page.write_text(s[:i] + "\n" + build() + "\n" + s[j:])
-    print("work map written to map.html")
+    print("work map written to topics.html")

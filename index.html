@@ -58,7 +58,6 @@
       <span>View by</span>
       <a href="index.html" aria-current="page">Timeline</a>
       <a href="topics.html">Topic</a>
-      <a href="map.html">Map</a>
     </nav>
   </header>
 
@@ -81,33 +80,38 @@
           <p class="built">Software in FSL</p>
           <div class="grid">
           <div class="card tool" id="psf">
-            <h3>PSF <span class="role-tag">Author · in development</span></h3>
+            <h3><span class="tool-name">CSF Partial Volume Correction</span> <span class="role-tag">Author · in development</span></h3>
             <p class="when">2026 · ISMRM Magna Cum Laude 2026</p>
+            <figure><a href="images/psf.jpg"><img src="images/psf.jpg" alt="How CSF partial volume is estimated: cortical surfaces from a T1/T2 image (top) and the diffusion scan's point spread function, computed from its resolution, readout time and partial Fourier factor (bottom), are combined to give the fraction of CSF signal that leaks into each grey matter voxel." width="995" height="540" loading="lazy"></a></figure>
             <p>Cleans the cortical grey matter diffusion signal by correcting CSF partial volume, using cortical
               surfaces and point spread function estimation.</p>
             <ul class="tags"><li>Cortical surfaces</li><li>Preprocessing</li><li>Diffusion MRI</li></ul>
             <p class="tool-links"><a href="http://echo.ismrm.org/p/ISMRM2026/306-02-006">ISMRM abstract</a></p>
           </div>
           <div class="card tool" id="whim">
-            <h3>WHIM <span class="role-tag">Author</span></h3>
+            <h3><span class="tool-name">White matter Hierarchical Model</span> <span class="tool-abbr">(WHIM)</span> <span class="role-tag">Author</span></h3>
             <p class="when">2025 – present · <em>Imaging Neuroscience</em> 2025</p>
-            <p><em>White matter HIerarchical Modelling.</em> Fixel-based analysis of diffusion MRI: builds white matter
+            <figure><a href="images/whim.jpg"><img src="images/whim.jpg" alt="WHIM white matter fibre template built from 100 random subjects of the HCP Young Adult dataset: sagittal and coronal slices with fibre orientations drawn as coloured lines, and zoomed-in boxes showing crossing fibres resolved in each voxel." width="682" height="569" loading="lazy"></a><figcaption>Data: Human Connectome Project</figcaption></figure>
+            <p>Fixel-based analysis of diffusion MRI: builds white matter
               fixel templates from a group and fits them to new subjects.</p>
             <ul class="tags"><li>Python</li><li>Hierarchical models</li><li>Fixel analysis</li></ul>
             <p class="tool-links"><a href="https://git.fmrib.ox.ac.uk/fsl/whim">Code</a> · <a href="https://doi.org/10.1162/imag_a_00436">Paper</a></p>
           </div>
           <div class="card tool" id="tbss">
-            <h3>TBSS pipe <span class="role-tag">Author</span></h3>
+            <h3><span class="tool-name">Tract-Based Spatial Statistics pipeline</span> <span class="tool-abbr">(TBSS pipe)</span> <span class="role-tag">Author</span></h3>
             <p class="when">2024 – present</p>
-            <p>FSL's Tract-Based Spatial Statistics rewritten from bash scripts into a modular Python pipeline,
-              with new registration options (MMORF, UK Biobank) and the OMM-1 template.</p>
+            <figure><a href="images/tbss-full.png"><img src="images/tbss.png" alt="How fsl-pipe builds a pipeline: each analysis step is a Python function whose inputs and outputs are files named in a file-tree; fsl-pipe links the steps into a graph, runs independent steps in parallel and combines their results (here, a small image registration example)." width="868" height="276" loading="lazy"></a><figcaption>fsl-pipe example: steps become a graph of parallel jobs (click for the code)</figcaption></figure>
+            <p>Reimplements TBSS, a widely used diffusion MRI analysis, with FSL's file-tree and fsl-pipe,
+              which run its long chain of steps as an efficient pipeline. The result is reproducible, efficient
+              and scalable, with new registration options (MMORF, UK Biobank) and the OMM-1 template.</p>
             <ul class="tags"><li>Python</li><li>Pipelines</li><li>Registration</li></ul>
             <p class="tool-links"><a href="https://git.fmrib.ox.ac.uk/hossein/tbss_pipe">Code</a></p>
           </div>
           <div class="card tool" id="dive">
-            <h3>DIVE <span class="role-tag">Contributor</span></h3>
+            <h3><span class="tool-name">Diffusion models Interactive Viewer</span> <span class="tool-abbr">(DIVE)</span> <span class="role-tag">Contributor</span></h3>
             <p class="when">with the FSL Diffusion Analysis group</p>
-            <p><em>Diffusion models Interactive ViEwer.</em> Shows interactively how the parameters of diffusion MRI
+            <figure><a href="images/dive.jpg"><img src="images/dive-thumb.jpg" alt="Screenshot of FSL DIVE: sliders set the acquisition (b-value, diffusion time, pulse duration, gradient strength) and the model compartments (here a ball and two sticks); plots show the predicted diffusion signal against fibre orientation and as a 3D shape." width="1110" height="377" loading="lazy"></a><figcaption>Click for the full app</figcaption></figure>
+            <p>Shows interactively how the parameters of diffusion MRI
               models change the signal under different acquisition settings.</p>
             <ul class="tags"><li>Visualisation</li><li>Diffusion MRI</li></ul>
             <p class="tool-links"><a href="https://git.fmrib.ox.ac.uk/fsl/DIVE">Code</a></p>
@@ -124,7 +128,7 @@
           </article>
           <article class="feature">
             <h4><a href="http://echo.ismrm.org/p/ISMRM2026/306-02-006">A cleaner cortical grey matter diffusion signal</a></h4>
-            <p class="meta">ISMRM 2026 · Magna Cum Laude Merit Award · Software: <a href="#psf">PSF</a></p>
+            <p class="meta">ISMRM 2026 · Magna Cum Laude Merit Award · Software: <a href="#psf">CSF partial volume correction</a></p>
             <p>Correcting CSF partial volume in the cortical grey matter diffusion signal, using cortical surfaces and
               point spread function estimation.</p>
           </article>
@@ -156,7 +160,7 @@
           <p class="built">Awards</p>
           <ul class="milestones awards">
             <li><span class="yr">2026</span> <strong>Award for Excellence</strong>, University of Oxford, for contributions to FSL</li>
-            <li><span class="yr">2026</span> <strong>ISMRM Magna Cum Laude Merit Award</strong>, for PSF</li>
+            <li><span class="yr">2026</span> <strong>ISMRM Magna Cum Laude Merit Award</strong>, for CSF partial volume correction</li>
             <li><span class="yr">2024</span> <strong>Award for Excellence</strong>, University of Oxford, for research contributions including software toolboxes integrated into FSL, and for teaching and mentorship</li>
           </ul>
         </div>
@@ -171,9 +175,10 @@
           <p class="built">Software in FSL</p>
           <div class="grid">
           <div class="card tool" id="bench">
-            <h3>BENCH <span class="role-tag">Author</span></h3>
+            <h3><span class="tool-name">Bayesian Estimation of Change</span> <span class="tool-abbr">(BENCH)</span> <span class="role-tag">Author</span></h3>
             <p class="when">2021 – present · <em>NeuroImage</em> 2022 · ISMRM Magna Cum Laude 2021</p>
-            <p><em>Bayesian EstimatioN of CHange.</em> Finds which parameter of a biophysical model changed between
+            <figure><a href="images/bench.png"><img src="images/bench.png" alt="BENCH change framework: a change along each model parameter (left) is mapped through the model to a predicted change in the data (right). By modelling change directly, BENCH can infer which parameter changed even when the model cannot be inverted." width="890" height="525" loading="lazy"></a></figure>
+            <p>Finds which parameter of a biophysical model changed between
               two groups, such as patients and controls, even when the model has too many parameters to fit directly.</p>
             <ul class="tags"><li>Python</li><li>Bayesian inference</li><li>Diffusion MRI</li></ul>
             <p class="tool-links"><a href="https://git.fmrib.ox.ac.uk/hossein/bench">Code</a> · <a href="https://doi.org/10.1016/j.neuroimage.2022.119452">Paper</a> · <a href="https://doi.org/10.1162/IMAG.a.85">Follow-up paper (2025)</a></p>
