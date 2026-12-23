@@ -2,7 +2,8 @@
 
 Personal portfolio site, served by GitHub Pages. Plain HTML and CSS, no build step.
 
-- `index.html` — all content
+- `index.html` — home: intro, map of my work, projects by topic
+- `timeline.html` — the same work as a chronological journey
 - `style.css` — all styling
 - `images/` — project figures
 - `files/` — downloadable documents (CV, thesis, reports)

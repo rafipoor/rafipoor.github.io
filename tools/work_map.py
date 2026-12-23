@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the "map of my work" SVG for topics.html (shown above the topic cards).
+"""Generate the "map of my work" SVG and its legend for index.html (the home page).
 
 Each project has a position on two axes, both 0-100:
   x = implementation (how much of it is building working systems / software / hardware)
@@ -9,11 +9,14 @@ categories sits where the outlines overlap.
 
 To move a project: edit its (x, y) below, run `python3 tools/work_map.py`, reload the page.
 The script rewrites the block between <!-- WORK-MAP START --> and <!-- WORK-MAP END -->
-in topics.html. A "|" in a short label forces a line break. The site itself still needs no build step: the SVG is plain, static HTML.
+in index.html, and the legend between the WORK-LEGEND markers. A "|" in a short label forces a line break. The site itself still needs no build step: the SVG is plain, static HTML.
 """
 import math, pathlib, html
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+# How a link to a card/section id is written on the page being generated (set per page in main)
+HREF = lambda target: f"#{target}"
 
 # Categories: id, name, colour (validated all-pairs for colour-blind separation), outline dash
 CATS = {
@@ -62,8 +65,8 @@ P = [
 ]
 
 
-W, H = 1260, 820
-L, R, T, B = 70, 290, 30, 60          # plot margins
+W, H = 1000, 760
+L, R, T, B = 70, 30, 20, 60           # plot margins (legend is HTML, beside the map)
 PAD = 30                              # outline radius around each dot (px)
 NECK = 16                             # (unused by ellipses)
 K_SD = 1.6                            # ellipse size in standard deviations
@@ -232,7 +235,7 @@ def place_labels():
         return (X - w / 2, Y + 10, X + w / 2, Y + 10 + h), (X, Y + 24, "middle")
     def overlap(a, b):
         return max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(0, min(a[3], b[3]) - max(a[1], b[1]))
-    x_max = W - R + 20
+    x_max = W - 8
     for short, _, target, x, y, _, tool in P:
         X, Y = px(x, y)
         best = None
@@ -254,7 +257,7 @@ def build():
     out = []
     o = out.append
     o('<figure class="work-map" aria-labelledby="work-map-cap">')
-    o(f'<div class="work-map-scroll"><svg viewBox="0 0 {W} {H}" role="img" aria-labelledby="work-map-title work-map-desc">')
+    o(f'<div class="work-map-scroll"><svg viewBox="0 0 {W} {H}" preserveAspectRatio="xMinYMin meet" role="img" aria-labelledby="work-map-title work-map-desc">')
     o('<title id="work-map-title">Map of my work: theory against implementation</title>')
     o('<desc id="work-map-desc">Each dot is a project, placed by how theoretical and how implementation-heavy it is. '
       'Outlines group projects into neuroimaging, machine learning, computational neuroscience and hardware engineering; '
@@ -271,27 +274,9 @@ def build():
         cx, cy, rx, ry, ang = ellipse(cid)
         polys[cid] = (cx, cy, rx, ry, ang)
         da = f' stroke-dasharray="{dash}"' if dash else ""
-        o(f'<a class="region-link" href="#{LINK[cid]}"><title>{html.escape(name)}: see all projects</title>'
+        o(f'<a class="region-link" href="{HREF(LINK[cid])}"><title>{html.escape(name)}: see all projects</title>'
           f'<ellipse class="region" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" transform="rotate({ang} {cx} {cy})" '
           f'fill="{col}" fill-opacity="0.08" stroke="{col}" stroke-width="2"{da}/></a>')
-    # legend, to the right of the plot
-    LX = W - R + 40
-    o(f'<g class="legend">')
-    o(f'<text class="legend-title" x="{LX}" y="{T + 14}">Areas</text>')
-    ly = T + 48
-    for cid, (name, col, dash) in CATS.items():
-        da = f' stroke-dasharray="{dash}"' if dash else ""
-        o(f'<a class="legend-link" href="#{LINK[cid]}"><title>{html.escape(name)}: see all projects</title>')
-        o(f'<ellipse cx="{LX + 16}" cy="{ly - 5}" rx="16" ry="9" fill="{col}" fill-opacity="0.12" stroke="{col}" stroke-width="2"{da}/>')
-        if ": " in name or len(name) > 20:
-            first, second = name.split(": ", 1) if ": " in name else name.rsplit(" ", 1)
-            sep = ":" if ": " in name else ""
-            o(f'<text class="legend-label" x="{LX + 42}" y="{ly}">{html.escape(first)}{sep}<tspan x="{LX + 42}" dy="21">{html.escape(second)}</tspan></text></a>')
-            ly += 58
-        else:
-            o(f'<text class="legend-label" x="{LX + 42}" y="{ly}">{html.escape(name)}</text></a>')
-            ly += 40
-    o('</g>')
     # dots
     labels = place_labels()
     for short, full, target, x, y, cats, tool in P:
@@ -299,14 +284,14 @@ def build():
         (tx, ty, anchor), lines = labels[target]
         cls = "dot tool" if tool else "dot"
         areas = " & ".join(CATS[c][0] for c in cats)
-        o(f'<a href="#{target}" class="{cls}"><title>{html.escape(full)} ({areas})</title>'
+        o(f'<a href="{HREF(target)}" class="{cls}"><title>{html.escape(full)} ({areas})</title>'
           f'<circle class="hit" cx="{X}" cy="{Y}" r="14"/>'
           f'<circle class="mark" cx="{X}" cy="{Y}" r="5"/>'
           f'<text x="{tx}" y="{ty}" text-anchor="{anchor}">{html.escape(lines[0])}'
           + ''.join(f'<tspan x="{tx}" dy="{LH}">{html.escape(l)}</tspan>' for l in lines[1:]) + '</text></a>')
     o('</svg></div>')
-    o('<figcaption id="work-map-cap">Positions are my own placement of each project between theory and implementation. '
-      'Click a dot to open its card.</figcaption>')
+    o('<figcaption id="work-map-cap">Each dot is a project, placed by how much it is theory and how much implementation. '
+      'Click a dot or an area to jump to it.</figcaption>')
     o('</figure>')
     # sanity: report dots that fall outside their own ellipse, or inside another one
     def inside(e, X, Y):
@@ -324,10 +309,30 @@ def build():
     return "\n".join(out)
 
 
+def legend():
+    """HTML legend for the sidebar: one link per area, with a small outline swatch."""
+    out = ['      <div class="map-legend">', '        <p class="map-legend-title">Areas</p>', '        <ul>']
+    for cid, (name, col, dash) in CATS.items():
+        da = f' stroke-dasharray="{dash}"' if dash else ""
+        out.append(f'          <li><a href="{HREF(LINK[cid])}"><svg class="swatch" width="34" height="20" viewBox="0 0 34 20" aria-hidden="true">'
+                   f'<ellipse cx="17" cy="10" rx="15" ry="8" fill="{col}" fill-opacity="0.12" stroke="{col}" stroke-width="2"{da}/></svg>'
+                   f'{html.escape(name)}</a></li>')
+    out += ['        </ul>', '      </div>']
+    return "\n".join(out)
+
+
 if __name__ == "__main__":
-    page = ROOT / "topics.html"
-    s = page.read_text()
-    a, b = "<!-- WORK-MAP START -->", "<!-- WORK-MAP END -->"
-    i, j = s.index(a) + len(a), s.index(b)
-    page.write_text(s[:i] + "\n" + build() + "\n" + s[j:])
-    print("work map written to topics.html")
+    import re
+    # Both pages show the same map at the top. A link goes to the card on the same page when
+    # that page has it, otherwise to the card on the home page (index.html).
+    for name in ("index.html", "timeline.html"):
+        page = ROOT / name
+        s = page.read_text()
+        ids = set(re.findall(r'id="([^"]+)"', s))
+        HREF = (lambda t, ids=ids: f"#{t}" if t in ids else f"index.html#{t}")
+        for a, b, make, sep in (("<!-- WORK-MAP START -->", "<!-- WORK-MAP END -->", build, "\n"),
+                                ("<!-- WORK-LEGEND START -->", "<!-- WORK-LEGEND END -->", legend, "\n      ")):
+            i, j = s.index(a) + len(a), s.index(b)
+            s = s[:i] + "\n" + make() + sep + s[j:]
+        page.write_text(s)
+        print("work map and legend written to", name)

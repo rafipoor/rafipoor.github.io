@@ -126,15 +126,31 @@ h3.topic { font-size: 1.12rem; margin: 2rem 0 0.75rem; padding-bottom: 0.3rem; b
 #topics .feature h4 { font-size: 1rem; margin: 0; font-weight: 600; }
 
 /* ---------- Work map (topics page) ---------- */
-.work-map { margin: 1rem 0 2rem; }
-@media (min-width: 900px) {
-  .work-map { width: min(1180px, calc(100vw - 3rem)); position: relative; left: 50%; transform: translateX(-50%); }
-  .work-map figcaption { max-width: var(--max); margin-left: auto; margin-right: auto; padding: 0 1.25rem; }
+/* ---------- Home: intro beside the map ---------- */
+@media (min-width: 1100px) { .nav.wide .wrap { max-width: min(1440px, calc(100vw - 3rem)); padding: 0; } }
+.hero { padding: 2.5rem 0 1.5rem; }
+.hero header.intro { padding: 0; }
+.hero header.intro h1 { font-size: 1.9rem; }
+.hero header.intro .role { font-size: 0.98rem; margin-bottom: 1rem; }
+.hero header.intro p { font-size: 0.95rem; }
+.hero .links { margin-top: 1rem; }
+.hero .view-toggle { margin-top: 1.1rem; }
+.map-legend { margin-top: 1.6rem; }
+.map-legend-title { font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.4rem; }
+.map-legend ul { list-style: none; padding: 0; margin: 0; }
+.map-legend li { margin: 0.25rem 0; }
+.map-legend a { display: flex; align-items: center; gap: 0.55rem; color: var(--text); font-size: 0.9rem; }
+.map-legend a:hover { color: var(--accent); }
+.map-legend .swatch { flex: none; }
+@media (min-width: 1100px) {
+  .hero { width: min(1440px, calc(100vw - 3rem)); position: relative; left: 50%; transform: translateX(-50%);
+          display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+  .hero .work-map svg { max-height: calc(100vh - 7rem); }
 }
+.work-map { margin: 1rem 0 2rem; }
+.hero .work-map { margin: 0; }
 .work-map-scroll { overflow-x: auto; }
 .work-map svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: inherit; }
-.work-map .legend-title { font-size: 15px; font-weight: 600; fill: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
-.work-map .legend-label { font-size: 18px; fill: var(--text); }
 .work-map .axis { stroke: var(--rule); stroke-width: 1; }
 .work-map .axis-label { font-size: 22px; font-weight: 600; fill: var(--text); }
 .work-map .axis-note { font-size: 17px; font-weight: 400; fill: var(--muted); }
@@ -149,8 +165,6 @@ h3.topic { font-size: 1.12rem; margin: 2rem 0 0.75rem; padding-bottom: 0.3rem; b
 .work-map .dot:hover .mark { stroke: var(--accent); stroke-width: 3; }
 .work-map figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.4rem; }
 .work-map .region-link:hover ellipse, .work-map .region-link:focus ellipse { fill-opacity: 0.2; stroke-width: 3; }
-.work-map .legend-link:hover .legend-label, .work-map .legend-link:focus .legend-label { fill: var(--accent); text-decoration: underline; }
-.work-map .legend-link:hover ellipse { fill-opacity: 0.3; }
 :target { scroll-margin-top: 4rem; }
 .card:target { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -228,3 +242,6 @@ footer { border-top: 1px solid var(--rule); padding: 2rem 0 3rem; color: var(--m
 
 /* Lists without a date column */
 .timeline.nodate > li { grid-template-columns: 1fr; }
+/* Topic | Timeline switch under the map */
+.view-toggle.views { display: flex; width: max-content; margin: 0.5rem auto 1.5rem; font-size: 1rem; scroll-margin-top: 4.5rem; }
+.view-toggle.views a { padding: 0.45rem 1.4rem; }

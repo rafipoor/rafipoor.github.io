@@ -6,23 +6,28 @@ Personal portfolio site for job applications, hosted on GitHub Pages from `rafip
 ## Style rules (from the owner)
 - Professional and simple. No animations, effects or JavaScript frameworks.
 - Informative and easy to scan; show the full range of work **since undergrad**, not only recent work.
-- Plain HTML + CSS only (`index.html`, `topics.html`, `style.css`), no build step. Must work on phones and print cleanly.
+- Plain HTML + CSS only (`index.html`, `timeline.html`, `style.css`), no build step. Must work on phones and print cleanly.
 - The owner prefers the version-0 visual style (cards, full descriptions), not a stripped-down list.
-- Two views with a "View by: Timeline | Topic" switch: `index.html` (Journey, chronological, newest first)
-  and `topics.html` (work grouped by area). They share the intro, publications, teaching, awards and
+- Two views with a "View by: Topic | Timeline" switch. The topic view is the home page (owner, 23 Dec 2026):
+  `index.html` (intro + map side by side at the top, then work grouped by area) and `timeline.html` (Journey,
+  chronological, newest first). `topics.html` and `map.html` only forward to `index.html` (noindex).
+  Both pages open with the same short intro (left) + map (right), then a centred "View by: Topic | Timeline"
+  switch (`#views`) under the map; switching lands on `#views` so the map stays above. The intro is deliberately
+  short (one paragraph, links, legend) so the map shows on opening. Edit the intro in both files.
+  `tools/work_map.py` fills the map and legend on both pages; on timeline.html a dot links to the card there if it
+  exists (FSL tools), otherwise to index.html. They share publications, teaching, awards and
   leadership: **edit shared sections in both files**. FSL tool cards appear in both: on the timeline inside
-  their period (BENCH under DPhil; PSF, WHIM, TBSS pipe, DIVE under postdoc), on the topic page in the
+  their period (BENCH and WHIM under DPhil: WHIM was published in 2025 but all the work was done during the DPhil, owner 23 Dec 2026; CSF correction, TBSS pipe, DIVE under postdoc), on the topic page in the
   "Software in FSL" part of the Neuroimaging topic. Keep the card text identical in both.
 - Timeline (newest first, owner agreed): each period holds Software in FSL → Research → Publications → Projects → Teaching → Leadership & outreach → Awards (no separate sections below the timeline except Contact).
   Every project has an owner-confirmed period (Dec 2026).
 - Topic page categories (owner's choice): Neuroimaging (FSL tools first, then other imaging work),
   Machine learning, Computational neuroscience, Hardware engineering. A project may appear in several.
-- Map (top of `topics.html`, id `map`; moved there 22 Dec 2026 because a tab for one figure made no sense, and `map.html` now just
-  forwards to `topics.html#map`): a "map of my work" (static inline SVG, no JS); dots link to the cards below it: x = implementation, y = theory,
+- Map (top of `index.html`, beside the intro, id `map`; a separate map tab was dropped 22 Dec 2026): a "map of my work" (static inline SVG, no JS); dots link to the cards below it: x = implementation, y = theory,
   one Gaussian-cluster ellipse per category (mean + covariance of its dots, owner wanted "Bayesian clustering" ovals,
   not traced boundaries); overlap projects sit where ellipses overlap. The script reports dots outside their own ellipse and places labels automatically to avoid collisions. Positions are the owner's judgement.
   Edit positions in `tools/work_map.py` and run `python3 tools/work_map.py`; it rewrites the block between
-  the WORK-MAP markers in topics.html. FSL tools use their full names as labels; `|` forces a line break. Category colours were checked for colour-blind separation
+  the WORK-MAP markers in index.html and the HTML legend between the WORK-LEGEND markers. FSL tools use their full names as labels; `|` forces a line break. Category colours were checked for colour-blind separation
   (all pairs): neuroimaging #5a47a8 (methods development = solid outline, applications = dashed; the map splits
   neuroimaging in two, the topic page does not), ML #257de0, comp. neuro #00b894, hardware #f47230; region names are also
   written on the map and each outline has its own dash style, so colour is never the only cue.
@@ -68,7 +73,7 @@ To do:
 ## Next phase (from 22 Dec 2026)
 Make each project rich: the owner goes through projects one by one and supplies figures and content
 (what the problem was, what they did, what came out, links to code/paper/thesis). Figures go in `images/`
-and appear on the project's card on both index.html and topics.html.
+and appear on the project's card on both index.html and timeline.html.
 - Source material (slides, raw images) lives in `../Resources/`, outside the repo, so it is never published.
   Crop slide images to the figure (drop slide titles/whitespace), save as `images/<card-id>.png`.
 - Card figure markup: `<figure><a href="images/X.png"><img src="images/X.png" alt="…" width height loading="lazy"></a></figure>`
